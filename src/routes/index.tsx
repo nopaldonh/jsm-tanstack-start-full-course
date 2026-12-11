@@ -1,11 +1,16 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { TerminalIcon } from 'lucide-react'
 import SkillCard from '#/components/SkillCard'
-import { dummySkills } from '#/lib/dummy-skills'
+import { getSkills } from '#/utils/skills.functions'
 
-export const Route = createFileRoute('/')({ component: App })
+export const Route = createFileRoute('/')({
+  loader: () => getSkills({ data: {} }),
+  component: App,
+})
 
 function App() {
+  const skills = Route.useLoaderData()
+
   return (
     <div id="home">
       <section className="hero">
@@ -44,9 +49,9 @@ function App() {
         </div>
 
         <div>
-          {dummySkills.length > 0 ? (
+          {skills.length > 0 ? (
             <div className="skills-grid">
-              {dummySkills.map((skill) => (
+              {skills.map((skill) => (
                 <SkillCard key={skill.id} {...skill} />
               ))}
             </div>

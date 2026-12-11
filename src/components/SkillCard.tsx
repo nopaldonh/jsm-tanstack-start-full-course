@@ -1,3 +1,4 @@
+import type { Skill } from '#/utils/skills.functions'
 import { Link } from '@tanstack/react-router'
 import {
   ArrowBigUpIcon,
@@ -10,15 +11,16 @@ import {
 import { useState } from 'react'
 
 export default function SkillCard({
-  authorEmail,
-  category,
   createdAt,
   description,
   installCommand,
   tags,
   title,
-}: SkillRecord) {
+  author,
+}: Skill) {
   const [copied, setCopied] = useState(false)
+
+  const category = tags.length > 0 ? tags[0] : 'General'
 
   const handleCopy = async () => {
     try {
@@ -53,14 +55,14 @@ export default function SkillCard({
       <div className="body">
         <div className="meta">
           <div className="author">
-            <img src="/logo512.png" alt="author avatar" className="avatar" />
+            <img
+              src={author.image || '/logo512.png'}
+              alt={author.name || 'author avatar'}
+              className="avatar"
+            />
             <div className="author-copy">
-              <p>Adrian</p>
-              <p>
-                {createdAt
-                  ? new Date(createdAt).toLocaleDateString()
-                  : 'Unknown date'}
-              </p>
+              <p>{author.name}</p>
+              <p>{new Date(createdAt).toLocaleDateString()}</p>
             </div>
           </div>
 
@@ -99,7 +101,7 @@ export default function SkillCard({
 
             <div className="comments">
               <MessageSquareIcon size={14} />
-              <span>{authorEmail ? 1 : 0}</span>
+              <span>{author.email ? 1 : 0}</span>
             </div>
           </div>
 
